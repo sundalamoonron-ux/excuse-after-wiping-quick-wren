@@ -10,7 +10,7 @@ back to prove the bytes on disk are exactly the line it meant to write.
 import os
 import sys
 
-LINE = "I didn't delete the database, I just optimized it down to zero rows. That's 100% savings on storage."
+LINE = "The delete took 0.03 seconds. The restore is already running \u2014 our last backup is from 2019."
 
 MAX_LINE_LENGTH = 140
 
@@ -37,6 +37,8 @@ def validate_line(line):
     """Reject any line the output gate would reject; return it unchanged."""
     if not line.strip():
         raise ValueError("entry line must not be blank")
+    if line != line.strip():
+        raise ValueError("entry line must not start or end with whitespace")
     if "\n" in line or "\r" in line:
         raise ValueError("entry line must fit on a single line")
     if len(line) > MAX_LINE_LENGTH:
@@ -57,7 +59,7 @@ def write_entry(line, output_dir):
 
 
 def verify_entry(path, line):
-    """Read entry.txt back and confirm it matches the line exactly."""
+    """Read entry.txt back and confirm it matches the intended line."""
     with open(path, "r", encoding="utf-8", newline="") as handle:
         written = handle.read()
     if written != line:
