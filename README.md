@@ -8,7 +8,7 @@ The excuse a developer blurts out the instant the production database is gone â€
 
 ## The line
 
-> "The replica is still up! It's replicating nothing, flawlessly, in real time."
+> "I didn't delete the database, I just optimized it down to zero rows. That's 100% savings on storage."
 
 ## Run it
 
