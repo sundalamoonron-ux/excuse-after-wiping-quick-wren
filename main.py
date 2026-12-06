@@ -8,7 +8,7 @@ exactly the characters of the line itself.
 
 import os
 
-LINE = "The replica is still up! It's replicating nothing, flawlessly, in real time."
+LINE = "I didn't delete the database, I just optimized it down to zero rows. That's 100% savings on storage."
 
 
 def main() -> None:
