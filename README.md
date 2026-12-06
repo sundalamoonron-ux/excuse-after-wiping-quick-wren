@@ -8,7 +8,7 @@ The excuse a developer blurts out the instant the production database is gone â€
 
 ## The line
 
-> "I didn't delete the database, I just optimized it down to zero rows. That's 100% savings on storage."
+> "The delete took 0.03 seconds. The restore is already running â€” our last backup is from 2019."
 
 ## Run it
 
